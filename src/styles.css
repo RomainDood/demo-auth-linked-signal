@@ -9,6 +9,7 @@ p { line-height: 1.65; }
 .card div { display: flex; justify-content: space-between; gap: 20px; }
 .card span { color: #647067; }
 button, .button { width: fit-content; border: 0; border-radius: 999px; padding: 12px 18px; color: white; background: #1f6840; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; }
+.navigation { display: inline-block; margin-top: 12px; background: #17211b; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 button.secondary { color: #6e2d24; background: #f2ded9; }
 .notice { padding: 16px; border-left: 4px solid #d7882d; background: #fff5e8; }
