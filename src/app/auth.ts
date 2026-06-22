@@ -13,11 +13,15 @@ export class Auth {
   readonly isCustomer = computed(() => this.user()?.role === 'CUSTOMER');
   readonly isAdmin = computed(() => this.user()?.role === 'PIZZERIA_ADMIN');
 
-  login(): void {
+  setCustomer(): void {
+    this.user.set({ id: 2, email: 'customer@pizza.test', role: 'CUSTOMER' });
+  }
+
+  setAdmin(): void {
     this.user.set({ id: 1, email: 'admin@pizzeria.test', role: 'PIZZERIA_ADMIN' });
   }
 
-  logout(): void {
+  setAnonymous(): void {
     this.user.set(null);
   }
 }
@@ -42,8 +46,11 @@ export function loggedInUserFactory(): Signal<User> {
       },
     });
 
-    effect(() => {
-      if (!auth.user()) window.setTimeout(() => void router.navigateByUrl('/'), 1500);
+    effect((onCleanup) => {
+      if (!auth.user()) {
+        const redirect = window.setTimeout(() => void router.navigateByUrl('/'), 1500);
+        onCleanup(() => window.clearTimeout(redirect));
+      }
     });
   return loggedInUser;
 }

@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Auth, LoggedInUserToken } from './auth';
 
 @Component({
@@ -11,10 +11,13 @@ import { Auth, LoggedInUserToken } from './auth';
         <div><span>Auth source</span><strong>{{ auth.user() ? 'User' : 'null' }}</strong></div>
         <div><span>Route token</span><strong>{{ user().email }}</strong></div>
       </section>
-      @if (isLoggingOut()) {
-        <p class="notice">Auth.user is now null. Redirecting in 1.5 seconds…</p>
-      } @else {
-        <button (click)="logout()">Log out and observe</button>
+      <div class="actions">
+        <button (click)="setCustomer()">Set customer</button>
+        <button (click)="setAdmin()">Set admin</button>
+        <button class="secondary" (click)="setAnonymous()">Set null</button>
+      </div>
+      @if (!auth.user()) {
+        <p class="notice">Auth.user is now null. The route token retains {{ user().email }}. Redirecting in 1.5 seconds… Set a user before then to cancel the redirect.</p>
       }
       <details>
         <summary>What would fail?</summary>
@@ -26,10 +29,15 @@ import { Auth, LoggedInUserToken } from './auth';
 export class ProfilePage {
   protected readonly auth = inject(Auth);
   protected readonly user = inject(LoggedInUserToken);
-  protected readonly isLoggingOut = signal(false);
+  protected setCustomer(): void {
+    this.auth.setCustomer();
+  }
 
-  protected logout(): void {
-    this.isLoggingOut.set(true);
-    this.auth.logout();
+  protected setAdmin(): void {
+    this.auth.setAdmin();
+  }
+
+  protected setAnonymous(): void {
+    this.auth.setAnonymous();
   }
 }

@@ -8,10 +8,10 @@ This experiment shows how a route-scoped injection token can expose a non-null `
 
 ## Observe the behavior
 
-1. Open **Profile** while the demo session is authenticated.
-2. Select **Log out and observe**.
+1. Use **Set customer**, **Set admin**, and **Set null** to control the auth signal explicitly.
+2. Open **Profile** with either authenticated user, then select **Set null**.
 3. For 1.5 seconds, `Auth.user` is `null`, while the route token still contains the last valid `User` and the profile renders safely.
-4. The delayed navigation returns to the session page.
+4. Set a user again during the delay to cancel the redirect, or wait to return to the session page.
 
 The unsafe alternative is only a TypeScript cast: `auth.user.asReadonly() as Signal<User>`. It still returns `null` at runtime during the redirect.
 
